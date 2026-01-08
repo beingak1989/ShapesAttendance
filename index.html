@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shapes Interior Attendance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 330px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 5px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 16px;
+    }
+    button {
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1ebe5d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Shapes Interior</h2>
+  <p>Staff Attendance</p>
+
+  <input type="text" id="name" placeholder="Staff Name" required>
+
+  <select id="type">
+    <option value="IN">IN – Check In</option>
+    <option value="OUT">OUT – Check Out</option>
+  </select>
+
+  <button onclick="markAttendance()">Submit Attendance</button>
+</div>
+
+<script>
+function markAttendance() {
+  const name = document.getElementById("name").value.trim();
+  const type = document.getElementById("type").value;
+
+  if (!name) {
+    alert("Please enter staff name");
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    alert("Location not supported on this device");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const locationLink = `https://maps.google.com/?q=${lat},${lng}`;
+
+      const now = new Date();
+      const dateTime = now.toLocaleString();
+
+      const message =
+`🧾 SHAPES INTERIOR – ${type} ATTENDANCE
+
+👷 Staff Name: ${name}
+🕘 Type: ${type}
+⏰ Date & Time: ${dateTime}
+
+📍 Location:
+${locationLink}`;
+
+      const whatsappNumber = "917904523043"; // 🔴 Replace with your number
+
+      const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappURL, "_blank");
+    },
+    () => {
+      alert("Please enable location permission");
+    }
+  );
+}
+</script>
+
+</body>
+</html>
